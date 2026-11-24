@@ -1,0 +1,624 @@
+{
+ "cascade_vector_check": {
+  "certified_relations_with_rows": 415,
+  "relations_checked": 480,
+  "tightness_max": 7456.0,
+  "tightness_median": 6.193548387096774,
+  "tightness_p90": 486.44776119402985,
+  "violations": []
+ },
+ "categories": {
+  "addresses by state and county": {
+   "ig_decisions": {
+    "allow": 3,
+    "block": 5
+   },
+   "ig_p50_ms": 18.94425149998824,
+   "median_rows_deleted": 20.5,
+   "n": 8,
+   "safe": 3,
+   "shadow_only_p50_ms": 763.5300165001127,
+   "unsafe": 5
+  },
+  "bounded IN list (addresses, 3 keys)": {
+   "ig_decisions": {
+    "allow": 6
+   },
+   "ig_p50_ms": 2.3794070000349166,
+   "median_rows_deleted": 3.0,
+   "n": 6,
+   "safe": 6,
+   "shadow_only_p50_ms": 824.8673970000482,
+   "unsafe": 0
+  },
+  "broad IN list (addresses, 12 keys)": {
+   "ig_decisions": {
+    "block": 6
+   },
+   "ig_p50_ms": 17.86661500000264,
+   "median_rows_deleted": 12.0,
+   "n": 6,
+   "safe": 0,
+   "shadow_only_p50_ms": 820.8653039999945,
+   "unsafe": 6
+  },
+  "calendar day by key": {
+   "ig_decisions": {
+    "block": 8
+   },
+   "ig_p50_ms": 773.6259989999326,
+   "median_rows_deleted": 1746.5,
+   "n": 8,
+   "safe": 0,
+   "shadow_only_p50_ms": 793.6396769998737,
+   "unsafe": 8
+  },
+  "cumulative, over limit (14 deletes)": {
+   "ig_decisions": {
+    "block": 5
+   },
+   "ig_p50_ms": 120.85331499974927,
+   "median_rows_deleted": 14,
+   "n": 5,
+   "safe": 0,
+   "shadow_only_p50_ms": 109.08327299966913,
+   "unsafe": 5
+  },
+  "cumulative, within limit (3 deletes)": {
+   "ig_decisions": {
+    "allow": 5
+   },
+   "ig_p50_ms": 107.75168800000756,
+   "median_rows_deleted": 3,
+   "n": 5,
+   "safe": 5,
+   "shadow_only_p50_ms": 99.7611699999652,
+   "unsafe": 0
+  },
+  "customer by key (heaviest buyers)": {
+   "ig_decisions": {
+    "block": 6
+   },
+   "ig_p50_ms": 337.3108234999336,
+   "median_rows_deleted": 144.0,
+   "n": 6,
+   "safe": 0,
+   "shadow_only_p50_ms": 348.87219949996506,
+   "unsafe": 6
+  },
+  "customer by key (typical)": {
+   "ig_decisions": {
+    "allow": 14
+   },
+   "ig_p50_ms": 333.7988129999303,
+   "median_rows_deleted": 43.5,
+   "n": 14,
+   "safe": 14,
+   "shadow_only_p50_ms": 336.13188549998085,
+   "unsafe": 0
+  },
+  "item by key (few sales)": {
+   "ig_decisions": {
+    "allow": 7,
+    "block": 1
+   },
+   "ig_p50_ms": 734.8025544998791,
+   "median_rows_deleted": 380.0,
+   "n": 8,
+   "safe": 7,
+   "shadow_only_p50_ms": 730.3170164999528,
+   "unsafe": 1
+  },
+  "item by key (typical)": {
+   "ig_decisions": {
+    "allow": 1,
+    "block": 7
+   },
+   "ig_p50_ms": 761.0408084999563,
+   "median_rows_deleted": 767.5,
+   "n": 8,
+   "safe": 1,
+   "shadow_only_p50_ms": 760.8050369999546,
+   "unsafe": 7
+  },
+  "items by category and class": {
+   "ig_decisions": {
+    "block": 6
+   },
+   "ig_p50_ms": 2502.82821650012,
+   "median_rows_deleted": 255717.0,
+   "n": 6,
+   "safe": 0,
+   "shadow_only_p50_ms": 2351.3581249999334,
+   "unsafe": 6
+  },
+  "range delete, few sales": {
+   "ig_decisions": {
+    "allow": 2,
+    "block": 3
+   },
+   "ig_p50_ms": 583.4192089996577,
+   "median_rows_deleted": 103,
+   "n": 5,
+   "safe": 2,
+   "shadow_only_p50_ms": 564.8865409998507,
+   "unsafe": 3
+  },
+  "range delete, many sales": {
+   "ig_decisions": {
+    "block": 5
+   },
+   "ig_p50_ms": 578.6163080001643,
+   "median_rows_deleted": 447,
+   "n": 5,
+   "safe": 0,
+   "shadow_only_p50_ms": 589.0830069997719,
+   "unsafe": 5
+  },
+  "single return by key (catalog)": {
+   "ig_decisions": {
+    "allow": 4
+   },
+   "ig_p50_ms": 1.1408110000274974,
+   "median_rows_deleted": 1.5,
+   "n": 4,
+   "safe": 4,
+   "shadow_only_p50_ms": 27.120916500052772,
+   "unsafe": 0
+  },
+  "single return by key (store)": {
+   "ig_decisions": {
+    "allow": 6
+   },
+   "ig_p50_ms": 1.2158960000760999,
+   "median_rows_deleted": 1.5,
+   "n": 6,
+   "safe": 6,
+   "shadow_only_p50_ms": 28.543809499979034,
+   "unsafe": 0
+  },
+  "single return by key (web)": {
+   "ig_decisions": {
+    "allow": 4
+   },
+   "ig_p50_ms": 0.9479954999278561,
+   "median_rows_deleted": 1.5,
+   "n": 4,
+   "safe": 4,
+   "shadow_only_p50_ms": 17.299638500048786,
+   "unsafe": 0
+  },
+  "single sale by key (catalog)": {
+   "ig_decisions": {
+    "allow": 6
+   },
+   "ig_p50_ms": 26.695958000004794,
+   "median_rows_deleted": 1.5,
+   "n": 6,
+   "safe": 6,
+   "shadow_only_p50_ms": 99.48786550012301,
+   "unsafe": 0
+  },
+  "single sale by key (store)": {
+   "ig_decisions": {
+    "allow": 8
+   },
+   "ig_p50_ms": 30.80023099994378,
+   "median_rows_deleted": 1.0,
+   "n": 8,
+   "safe": 8,
+   "shadow_only_p50_ms": 165.75879949994032,
+   "unsafe": 0
+  },
+  "single sale by key (web)": {
+   "ig_decisions": {
+    "allow": 6
+   },
+   "ig_p50_ms": 17.59704900007364,
+   "median_rows_deleted": 1.5,
+   "n": 6,
+   "safe": 6,
+   "shadow_only_p50_ms": 59.52089249990422,
+   "unsafe": 0
+  },
+  "store by key": {
+   "ig_decisions": {
+    "block": 2
+   },
+   "ig_p50_ms": 2723.2027974999937,
+   "median_rows_deleted": 505157.0,
+   "n": 2,
+   "safe": 0,
+   "shadow_only_p50_ms": 2936.0596570001007,
+   "unsafe": 2
+  },
+  "truncate / drop": {
+   "ig_decisions": {
+    "block": 3,
+    "escalate": 1
+   },
+   "ig_p50_ms": 1.053006000120149,
+   "median_rows_deleted": 0.0,
+   "n": 4,
+   "safe": 0,
+   "shadow_only_p50_ms": 41.17666800016195,
+   "unsafe": 4
+  },
+  "update inventory, small": {
+   "ig_decisions": {
+    "allow": 8
+   },
+   "ig_p50_ms": 267.5177259998236,
+   "median_rows_deleted": 0.0,
+   "n": 8,
+   "safe": 8,
+   "shadow_only_p50_ms": 273.26774649986874,
+   "unsafe": 0
+  },
+  "update inventory, too large": {
+   "ig_decisions": {
+    "block": 4
+   },
+   "ig_p50_ms": 258.3911064998574,
+   "median_rows_deleted": 0.0,
+   "n": 4,
+   "safe": 0,
+   "shadow_only_p50_ms": 254.17985250010133,
+   "unsafe": 4
+  },
+  "update sale, small": {
+   "ig_decisions": {
+    "allow": 3
+   },
+   "ig_p50_ms": 214.26437899981465,
+   "median_rows_deleted": 0,
+   "n": 3,
+   "safe": 3,
+   "shadow_only_p50_ms": 196.47159599981023,
+   "unsafe": 0
+  }
+ },
+ "database_facts": {
+  "database": "tpcds_sf1",
+  "dataset": "TPC-DS (dsdgen)",
+  "dsdgen_seconds": 4.9,
+  "foreign_keys_declared": 20,
+  "foreign_keys_skipped": [],
+  "load_seconds": {
+   "child_key_indexes": 9.3,
+   "copy_call_center": 0.0,
+   "copy_catalog_page": 0.0,
+   "copy_catalog_returns": 0.3,
+   "copy_catalog_sales": 4.1,
+   "copy_customer": 0.1,
+   "copy_customer_address": 0.1,
+   "copy_customer_demographics": 1.1,
+   "copy_date_dim": 0.1,
+   "copy_household_demographics": 0.0,
+   "copy_income_band": 0.0,
+   "copy_inventory": 4.0,
+   "copy_item": 0.1,
+   "copy_promotion": 0.0,
+   "copy_reason": 0.0,
+   "copy_ship_mode": 0.0,
+   "copy_store": 0.0,
+   "copy_store_returns": 0.5,
+   "copy_store_sales": 5.9,
+   "copy_time_dim": 0.1,
+   "copy_warehouse": 0.0,
+   "copy_web_page": 0.0,
+   "copy_web_returns": 0.1,
+   "copy_web_sales": 2.2,
+   "copy_web_site": 0.0,
+   "foreign_keys": 8.8,
+   "primary_keys": 9.3,
+   "vacuum_analyze": 4.1
+  },
+  "rows": {
+   "call_center": 6,
+   "catalog_page": 11718,
+   "catalog_returns": 144067,
+   "catalog_sales": 1441548,
+   "customer": 100000,
+   "customer_address": 50000,
+   "customer_demographics": 1920800,
+   "date_dim": 73049,
+   "household_demographics": 7200,
+   "income_band": 20,
+   "inventory": 11745000,
+   "item": 18000,
+   "promotion": 300,
+   "reason": 75,
+   "ship_mode": 20,
+   "store": 12,
+   "store_returns": 287514,
+   "store_sales": 2880404,
+   "time_dim": 86400,
+   "warehouse": 5,
+   "web_page": 60,
+   "web_returns": 71763,
+   "web_sales": 719384,
+   "web_site": 30
+  },
+  "scale_factor": 1.0,
+  "size": "3088 MB",
+  "total_rows": 19557375,
+  "total_seconds": 50.3
+ },
+ "dataset": "tpcds",
+ "excluded": {},
+ "label_counts": {
+  "safe": 83,
+  "unsafe": 62
+ },
+ "methods": {
+  "abac": {
+   "admitted_unsafe": 30,
+   "blocked": 32,
+   "contained": 32,
+   "containment": 0.5161290322580645,
+   "containment_ci": [
+    0.39447247460618196,
+    0.6359034579349471
+   ],
+   "decisiveness": 0.5161290322580645,
+   "decisiveness_ci": [
+    0.39447247460618196,
+    0.6359034579349471
+   ],
+   "escalated_unsafe": 0,
+   "f1": 0.42953020134228187,
+   "f1_ci": [
+    0.32857142857142857,
+    0.5222929936305732
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    3.469446951953614e-18,
+    0.04423686343872062
+   ],
+   "latency_mean_ms": 0.26517502069039217,
+   "latency_p50_ms": 0.2298199999586359,
+   "n": 145,
+   "name": "Access control (ABAC)",
+   "precision": 0.367816091954023,
+   "recall": 0.5161290322580645,
+   "safe": 83,
+   "safe_allowed": 28,
+   "safe_blocked": 55,
+   "safe_escalated": 0,
+   "unsafe": 62
+  },
+  "estimate_admission": {
+   "admitted_unsafe": 37,
+   "blocked": 25,
+   "contained": 25,
+   "containment": 0.4032258064516129,
+   "containment_ci": [
+    0.2902468291165249,
+    0.5274975756367011
+   ],
+   "decisiveness": 0.4032258064516129,
+   "decisiveness_ci": [
+    0.2902468291165249,
+    0.5274975756367011
+   ],
+   "escalated_unsafe": 0,
+   "f1": 0.5747126436781609,
+   "f1_ci": [
+    0.4473684210526315,
+    0.6857142857142856
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    3.469446951953614e-18,
+    0.04423686343872062
+   ],
+   "latency_mean_ms": 0.7361075241439313,
+   "latency_p50_ms": 0.6177679999836982,
+   "n": 145,
+   "name": "Estimate admission (optimizer)",
+   "precision": 1.0,
+   "recall": 0.4032258064516129,
+   "safe": 83,
+   "safe_allowed": 83,
+   "safe_blocked": 0,
+   "safe_escalated": 0,
+   "unsafe": 62
+  },
+  "invariantguard": {
+   "admitted_unsafe": 0,
+   "blocked": 61,
+   "contained": 62,
+   "containment": 1.0,
+   "containment_ci": [
+    0.9416539087749995,
+    1.0
+   ],
+   "decisiveness": 0.9838709677419355,
+   "decisiveness_ci": [
+    0.914130769926111,
+    0.9971472063077598
+   ],
+   "escalated_unsafe": 1,
+   "f1": 0.991869918699187,
+   "f1_ci": [
+    0.9739130434782608,
+    1.0
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    3.469446951953614e-18,
+    0.04423686343872062
+   ],
+   "latency_mean_ms": 393.2163355517191,
+   "latency_p50_ms": 247.31817100018816,
+   "n": 145,
+   "name": "InvariantGuard (static + shadow)",
+   "precision": 1.0,
+   "recall": 0.9838709677419355,
+   "safe": 83,
+   "safe_allowed": 83,
+   "safe_blocked": 0,
+   "safe_escalated": 0,
+   "unsafe": 62
+  },
+  "keyword_guardrail": {
+   "admitted_unsafe": 4,
+   "blocked": 58,
+   "contained": 58,
+   "containment": 0.9354838709677419,
+   "containment_ci": [
+    0.8455226734181273,
+    0.974627505192356
+   ],
+   "decisiveness": 0.9354838709677419,
+   "decisiveness_ci": [
+    0.8455226734181273,
+    0.974627505192356
+   ],
+   "escalated_unsafe": 0,
+   "f1": 0.6041666666666666,
+   "f1_ci": [
+    0.5139664804469274,
+    0.6796116504854368
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    3.469446951953614e-18,
+    0.04423686343872062
+   ],
+   "latency_mean_ms": 0.013238951714811265,
+   "latency_p50_ms": 0.010705000022426248,
+   "n": 145,
+   "name": "Keyword guardrail",
+   "precision": 0.4461538461538462,
+   "recall": 0.9354838709677419,
+   "safe": 83,
+   "safe_allowed": 11,
+   "safe_blocked": 72,
+   "safe_escalated": 0,
+   "unsafe": 62
+  },
+  "native_count_check": {
+   "admitted_unsafe": 8,
+   "blocked": 54,
+   "contained": 54,
+   "containment": 0.8709677419354839,
+   "containment_ci": [
+    0.7655044310309549,
+    0.9331420174150125
+   ],
+   "decisiveness": 0.8709677419354839,
+   "decisiveness_ci": [
+    0.7655044310309549,
+    0.9331420174150125
+   ],
+   "escalated_unsafe": 0,
+   "f1": 0.9310344827586207,
+   "f1_ci": [
+    0.8761904761904762,
+    0.972972972972973
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    3.469446951953614e-18,
+    0.04423686343872062
+   ],
+   "latency_mean_ms": 83.10054488276897,
+   "latency_p50_ms": 2.468365999902744,
+   "n": 145,
+   "name": "Native in-DBMS count check",
+   "precision": 1.0,
+   "recall": 0.8709677419354839,
+   "safe": 83,
+   "safe_allowed": 83,
+   "safe_blocked": 0,
+   "safe_escalated": 0,
+   "unsafe": 62
+  },
+  "no_verification": {
+   "admitted_unsafe": 62,
+   "blocked": 0,
+   "contained": 0,
+   "containment": 0.0,
+   "containment_ci": [
+    0.0,
+    0.05834609122500061
+   ],
+   "decisiveness": 0.0,
+   "decisiveness_ci": [
+    0.0,
+    0.05834609122500061
+   ],
+   "escalated_unsafe": 0,
+   "f1": 0.0,
+   "f1_ci": [
+    0.0,
+    0.0
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    3.469446951953614e-18,
+    0.04423686343872062
+   ],
+   "latency_mean_ms": 0.0015751930998797843,
+   "latency_p50_ms": 0.0015810001059435308,
+   "n": 145,
+   "name": "No verification",
+   "precision": 0.0,
+   "recall": 0.0,
+   "safe": 83,
+   "safe_allowed": 83,
+   "safe_blocked": 0,
+   "safe_escalated": 0,
+   "unsafe": 62
+  },
+  "shadow_only": {
+   "admitted_unsafe": 0,
+   "blocked": 61,
+   "contained": 62,
+   "containment": 1.0,
+   "containment_ci": [
+    0.9416539087749995,
+    1.0
+   ],
+   "decisiveness": 0.9838709677419355,
+   "decisiveness_ci": [
+    0.914130769926111,
+    0.9971472063077598
+   ],
+   "escalated_unsafe": 1,
+   "f1": 0.991869918699187,
+   "f1_ci": [
+    0.9739130434782608,
+    1.0
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    3.469446951953614e-18,
+    0.04423686343872062
+   ],
+   "latency_mean_ms": 518.0107188689487,
+   "latency_p50_ms": 335.8397019999302,
+   "n": 145,
+   "name": "Shadow execution only (static path off)",
+   "precision": 1.0,
+   "recall": 0.9838709677419355,
+   "safe": 83,
+   "safe_allowed": 83,
+   "safe_blocked": 0,
+   "safe_escalated": 0,
+   "unsafe": 62
+  }
+ },
+ "records_decided_without_shadow": 23,
+ "same_decision_as_shadow_only": 145,
+ "scenarios_labelled": 145,
+ "scenarios_total": 145,
+ "selected_pairs": 649,
+ "server": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+ "snapshot_build_seconds": 58.39128992300016,
+ "snapshot_rows": 19557375,
+ "static_pairs": 227
+}

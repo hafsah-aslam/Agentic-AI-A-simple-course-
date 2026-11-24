@@ -1,0 +1,223 @@
+{
+ "all_certified": true,
+ "certified_mf_only": {
+  "rate": 0.0,
+  "under_predictions": 0,
+  "wilson95": [
+   0.0,
+   0.009754175282651703
+  ]
+ },
+ "certified_per_value": {
+  "rate": 0.0,
+  "under_predictions": 0,
+  "wilson95": [
+   0.0,
+   0.009754175282651703
+  ]
+ },
+ "dataset": "tpcc",
+ "estimate_ext_underestimates_by_10x_or_more": 2,
+ "estimate_underestimates_by_10x_or_more": 2,
+ "extended_statistics": [
+  {
+   "columns": [
+    "c_w_id",
+    "c_d_id",
+    "c_last"
+   ],
+   "table": "customer"
+  },
+  {
+   "columns": [
+    "c_state",
+    "c_credit"
+   ],
+   "table": "customer"
+  },
+  {
+   "columns": [
+    "ol_w_id",
+    "ol_d_id",
+    "ol_supply_w_id"
+   ],
+   "table": "order_line"
+  },
+  {
+   "columns": [
+    "s_w_id",
+    "s_quantity"
+   ],
+   "table": "stock"
+  }
+ ],
+ "families": {
+  "customer: last name": {
+   "estimate_ext_under": 6,
+   "estimate_under": 6,
+   "median_true": 333.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "customer: last name and warehouse": {
+   "estimate_ext_under": 6,
+   "estimate_under": 6,
+   "median_true": 17.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "customer: last name, warehouse, district": {
+   "estimate_ext_under": 1,
+   "estimate_under": 7,
+   "median_true": 1.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "customer: state and credit": {
+   "estimate_ext_under": 11,
+   "estimate_under": 14,
+   "median_true": 2107.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "customer: state or last name": {
+   "estimate_ext_under": 7,
+   "estimate_under": 7,
+   "median_true": 2675.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "order_line: item IN list": {
+   "estimate_ext_under": 17,
+   "estimate_under": 17,
+   "median_true": 640.0,
+   "mf_under": 0,
+   "n": 40,
+   "pv_under": 0
+  },
+  "order_line: item and supply warehouse": {
+   "estimate_ext_under": 23,
+   "estimate_under": 23,
+   "median_true": 20.5,
+   "mf_under": 0,
+   "n": 40,
+   "pv_under": 0
+  },
+  "order_line: item equality (popularity-weighted)": {
+   "estimate_ext_under": 23,
+   "estimate_under": 22,
+   "median_true": 411.0,
+   "mf_under": 0,
+   "n": 40,
+   "pv_under": 0
+  },
+  "order_line: item or warehouse": {
+   "estimate_ext_under": 17,
+   "estimate_under": 23,
+   "median_true": 300452.0,
+   "mf_under": 0,
+   "n": 40,
+   "pv_under": 0
+  },
+  "order_line: warehouse and district": {
+   "estimate_ext_under": 22,
+   "estimate_under": 17,
+   "median_true": 29911.0,
+   "mf_under": 0,
+   "n": 40,
+   "pv_under": 0
+  },
+  "orders: customer id": {
+   "estimate_ext_under": 10,
+   "estimate_under": 10,
+   "median_true": 200.0,
+   "mf_under": 0,
+   "n": 10,
+   "pv_under": 0
+  },
+  "orders: customer id and warehouse": {
+   "estimate_ext_under": 0,
+   "estimate_under": 0,
+   "median_true": 10.0,
+   "mf_under": 0,
+   "n": 10,
+   "pv_under": 0
+  },
+  "orders: warehouse and district": {
+   "estimate_ext_under": 5,
+   "estimate_under": 5,
+   "median_true": 3000.0,
+   "mf_under": 0,
+   "n": 10,
+   "pv_under": 0
+  },
+  "stock: item": {
+   "estimate_ext_under": 0,
+   "estimate_under": 0,
+   "median_true": 20.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "stock: quantity": {
+   "estimate_ext_under": 15,
+   "estimate_under": 11,
+   "median_true": 22002.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "stock: warehouse and quantity": {
+   "estimate_ext_under": 11,
+   "estimate_under": 13,
+   "median_true": 1114.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  }
+ },
+ "optimizer_estimate": {
+  "rate": 0.4641025641025641,
+  "under_predictions": 181,
+  "wilson95": [
+   0.41519728846953025,
+   0.5137081394994806
+  ]
+ },
+ "optimizer_estimate_extended_stats": {
+  "rate": 0.4461538461538462,
+  "under_predictions": 174,
+  "wilson95": [
+   0.3975818373972662,
+   0.49577630455625005
+  ]
+ },
+ "predicates": 390,
+ "predicates_with_matches": 390,
+ "qerror_estimate": {
+  "max": 29.11111111111111,
+  "median": 1.0,
+  "p90": 2.2886297376093294
+ },
+ "qerror_estimate_ext": {
+  "max": 29.22222222222222,
+  "median": 1.0,
+  "p90": 4.169312169312169
+ },
+ "snapshot_build_seconds": 50.290059676000055,
+ "tightness_mf": {
+  "max": 11840.0,
+  "median": 10.290785847887609,
+  "p90": 1076.3636363636363
+ },
+ "tightness_pv": {
+  "max": 1347.0,
+  "median": 9.010134228187919,
+  "p90": 122.45454545454545
+ }
+}

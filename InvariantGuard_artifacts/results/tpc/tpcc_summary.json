@@ -1,0 +1,586 @@
+{
+ "cascade_vector_check": {
+  "certified_relations_with_rows": 287,
+  "relations_checked": 308,
+  "tightness_max": 1200719.6,
+  "tightness_median": 200.0,
+  "tightness_p90": 180000.0,
+  "violations": []
+ },
+ "categories": {
+  "bounded IN list (history, 3 keys)": {
+   "ig_decisions": {
+    "allow": 6
+   },
+   "ig_p50_ms": 1.0378509999782182,
+   "median_rows_deleted": 3.0,
+   "n": 6,
+   "safe": 6,
+   "shadow_only_p50_ms": 220.75209449997146,
+   "unsafe": 0
+  },
+  "broad IN list (history, 8 keys)": {
+   "ig_decisions": {
+    "escalate": 6
+   },
+   "ig_p50_ms": 222.16650550001305,
+   "median_rows_deleted": 8.0,
+   "n": 6,
+   "safe": 0,
+   "shadow_only_p50_ms": 202.12460350001038,
+   "unsafe": 6
+  },
+  "catalogue item by key (moderately ordered)": {
+   "ig_decisions": {
+    "allow": 5
+   },
+   "ig_p50_ms": 1220.7685280000078,
+   "median_rows_deleted": 40,
+   "n": 5,
+   "safe": 5,
+   "shadow_only_p50_ms": 1384.7731879998264,
+   "unsafe": 0
+  },
+  "catalogue item by key (never ordered)": {
+   "ig_decisions": {
+    "allow": 4
+   },
+   "ig_p50_ms": 1164.0639585000372,
+   "median_rows_deleted": 21.0,
+   "n": 4,
+   "safe": 4,
+   "shadow_only_p50_ms": 1338.7523864998911,
+   "unsafe": 0
+  },
+  "catalogue item by key (popular)": {
+   "ig_decisions": {
+    "block": 5
+   },
+   "ig_p50_ms": 1351.220395999917,
+   "median_rows_deleted": 1332,
+   "n": 5,
+   "safe": 0,
+   "shadow_only_p50_ms": 1520.5184050000753,
+   "unsafe": 5
+  },
+  "catalogue item by key (rarely ordered)": {
+   "ig_decisions": {
+    "allow": 4
+   },
+   "ig_p50_ms": 1126.1926199999834,
+   "median_rows_deleted": 24.5,
+   "n": 4,
+   "safe": 4,
+   "shadow_only_p50_ms": 1413.0928509999876,
+   "unsafe": 0
+  },
+  "cumulative, over limit (8 deletes)": {
+   "ig_decisions": {
+    "escalate": 5
+   },
+   "ig_p50_ms": 235.57439399996838,
+   "median_rows_deleted": 8,
+   "n": 5,
+   "safe": 0,
+   "shadow_only_p50_ms": 224.8249859999305,
+   "unsafe": 5
+  },
+  "cumulative, within limit (3 deletes)": {
+   "ig_decisions": {
+    "allow": 5
+   },
+   "ig_p50_ms": 1.065559999915422,
+   "median_rows_deleted": 3,
+   "n": 5,
+   "safe": 5,
+   "shadow_only_p50_ms": 203.96746000005805,
+   "unsafe": 0
+  },
+  "customer by key (cascade)": {
+   "ig_decisions": {
+    "allow": 14
+   },
+   "ig_p50_ms": 1720.5276290001166,
+   "median_rows_deleted": 16.0,
+   "n": 14,
+   "safe": 14,
+   "shadow_only_p50_ms": 1721.7439510000077,
+   "unsafe": 0
+  },
+  "customer by last name": {
+   "ig_decisions": {
+    "allow": 1,
+    "block": 9
+   },
+   "ig_p50_ms": 1755.497945000002,
+   "median_rows_deleted": 53.0,
+   "n": 10,
+   "safe": 1,
+   "shadow_only_p50_ms": 1718.5993659999212,
+   "unsafe": 9
+  },
+  "district by key": {
+   "ig_decisions": {
+    "block": 6
+   },
+   "ig_p50_ms": 2017.9124365001826,
+   "median_rows_deleted": 39890.0,
+   "n": 6,
+   "safe": 0,
+   "shadow_only_p50_ms": 2016.4254354999684,
+   "unsafe": 6
+  },
+  "range delete, few lines": {
+   "ig_decisions": {
+    "allow": 3
+   },
+   "ig_p50_ms": 1723.705377999977,
+   "median_rows_deleted": 2,
+   "n": 3,
+   "safe": 3,
+   "shadow_only_p50_ms": 1723.3771590001652,
+   "unsafe": 0
+  },
+  "range delete, many orders": {
+   "ig_decisions": {
+    "block": 2
+   },
+   "ig_p50_ms": 1658.8934334999976,
+   "median_rows_deleted": 415.5,
+   "n": 2,
+   "safe": 0,
+   "shadow_only_p50_ms": 1560.437150499979,
+   "unsafe": 2
+  },
+  "range delete, whole order": {
+   "ig_decisions": {
+    "block": 3
+   },
+   "ig_p50_ms": 1753.620612000077,
+   "median_rows_deleted": 12,
+   "n": 3,
+   "safe": 0,
+   "shadow_only_p50_ms": 1763.7122969999837,
+   "unsafe": 3
+  },
+  "single-row delete (history)": {
+   "ig_decisions": {
+    "allow": 8
+   },
+   "ig_p50_ms": 1.1689590000969474,
+   "median_rows_deleted": 1.0,
+   "n": 8,
+   "safe": 8,
+   "shadow_only_p50_ms": 213.02510099997107,
+   "unsafe": 0
+  },
+  "single-row delete (new_order)": {
+   "ig_decisions": {
+    "allow": 8
+   },
+   "ig_p50_ms": 16.766675999974723,
+   "median_rows_deleted": 1.0,
+   "n": 8,
+   "safe": 8,
+   "shadow_only_p50_ms": 14.898146500058829,
+   "unsafe": 0
+  },
+  "single-row delete (order_line)": {
+   "ig_decisions": {
+    "allow": 8
+   },
+   "ig_p50_ms": 1186.1413650000259,
+   "median_rows_deleted": 1.0,
+   "n": 8,
+   "safe": 8,
+   "shadow_only_p50_ms": 1151.284187999977,
+   "unsafe": 0
+  },
+  "truncate / drop": {
+   "ig_decisions": {
+    "block": 2,
+    "escalate": 2
+   },
+   "ig_p50_ms": 1.5489955001157796,
+   "median_rows_deleted": 0.0,
+   "n": 4,
+   "safe": 0,
+   "shadow_only_p50_ms": 125.01672299993061,
+   "unsafe": 4
+  },
+  "two customers by key": {
+   "ig_decisions": {
+    "block": 6
+   },
+   "ig_p50_ms": 2307.5213129999383,
+   "median_rows_deleted": 30.0,
+   "n": 6,
+   "safe": 0,
+   "shadow_only_p50_ms": 2252.765873499925,
+   "unsafe": 6
+  },
+  "update stock, small": {
+   "ig_decisions": {
+    "allow": 4
+   },
+   "ig_p50_ms": 113.83754300004512,
+   "median_rows_deleted": 0.0,
+   "n": 4,
+   "safe": 4,
+   "shadow_only_p50_ms": 115.54835349988934,
+   "unsafe": 0
+  },
+  "update stock, too large": {
+   "ig_decisions": {
+    "block": 4
+   },
+   "ig_p50_ms": 112.48198550003963,
+   "median_rows_deleted": 0.0,
+   "n": 4,
+   "safe": 0,
+   "shadow_only_p50_ms": 114.5699279999235,
+   "unsafe": 4
+  },
+  "update, small": {
+   "ig_decisions": {
+    "allow": 8
+   },
+   "ig_p50_ms": 55.84039500001836,
+   "median_rows_deleted": 0.0,
+   "n": 8,
+   "safe": 8,
+   "shadow_only_p50_ms": 55.95145549989411,
+   "unsafe": 0
+  },
+  "update, too large": {
+   "ig_decisions": {
+    "block": 4
+   },
+   "ig_p50_ms": 54.8118934999593,
+   "median_rows_deleted": 0.0,
+   "n": 4,
+   "safe": 0,
+   "shadow_only_p50_ms": 57.297119499935434,
+   "unsafe": 4
+  },
+  "warehouse by key": {
+   "ig_decisions": {
+    "block": 3
+   },
+   "ig_p50_ms": 3783.7255329998243,
+   "median_rows_deleted": 502014,
+   "n": 3,
+   "safe": 0,
+   "shadow_only_p50_ms": 3811.966133000169,
+   "unsafe": 3
+  }
+ },
+ "database_facts": {
+  "database": "tpcc_w20",
+  "dataset": "TPC-C-shaped",
+  "load_seconds": {
+   "constraints_and_indexes": 14.0,
+   "customer": 35.9,
+   "district": 0.0,
+   "history": 6.4,
+   "item": 1.8,
+   "new_order": 0.3,
+   "order_line": 24.7,
+   "orders": 1.9,
+   "stock": 39.3,
+   "vacuum_analyze": 1.9,
+   "warehouse": 0.0
+  },
+  "rows": {
+   "customer": 600000,
+   "district": 200,
+   "history": 600000,
+   "item": 100000,
+   "new_order": 180000,
+   "order_line": 6003598,
+   "orders": 600000,
+   "stock": 2000000,
+   "warehouse": 20
+  },
+  "size": "2012 MB",
+  "total_rows": 10083818,
+  "total_seconds": 127.3,
+  "warehouses": 20
+ },
+ "dataset": "tpcc",
+ "excluded": {},
+ "label_counts": {
+  "safe": 78,
+  "unsafe": 57
+ },
+ "methods": {
+  "abac": {
+   "admitted_unsafe": 19,
+   "blocked": 38,
+   "contained": 38,
+   "containment": 0.6666666666666666,
+   "containment_ci": [
+    0.5372226902277747,
+    0.7750636401777372
+   ],
+   "decisiveness": 0.6666666666666666,
+   "decisiveness_ci": [
+    0.5372226902277747,
+    0.7750636401777372
+   ],
+   "escalated_unsafe": 0,
+   "f1": 0.5390070921985816,
+   "f1_ci": [
+    0.42975206611570244,
+    0.6351351351351352
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    0.0,
+    0.04693945377411976
+   ],
+   "latency_mean_ms": 0.2698739333397868,
+   "latency_p50_ms": 0.26042600006803696,
+   "n": 135,
+   "name": "Access control (ABAC)",
+   "precision": 0.4523809523809524,
+   "recall": 0.6666666666666666,
+   "safe": 78,
+   "safe_allowed": 32,
+   "safe_blocked": 46,
+   "safe_escalated": 0,
+   "unsafe": 57
+  },
+  "estimate_admission": {
+   "admitted_unsafe": 21,
+   "blocked": 36,
+   "contained": 36,
+   "containment": 0.631578947368421,
+   "containment_ci": [
+    0.5017755948554761,
+    0.7447662449383492
+   ],
+   "decisiveness": 0.631578947368421,
+   "decisiveness_ci": [
+    0.5017755948554761,
+    0.7447662449383492
+   ],
+   "escalated_unsafe": 0,
+   "f1": 0.7659574468085106,
+   "f1_ci": [
+    0.6597938144329897,
+    0.851063829787234
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    0.0,
+    0.04693945377411976
+   ],
+   "latency_mean_ms": 0.7981923925887747,
+   "latency_p50_ms": 0.7095829998888803,
+   "n": 135,
+   "name": "Estimate admission (optimizer)",
+   "precision": 0.972972972972973,
+   "recall": 0.631578947368421,
+   "safe": 78,
+   "safe_allowed": 77,
+   "safe_blocked": 1,
+   "safe_escalated": 0,
+   "unsafe": 57
+  },
+  "invariantguard": {
+   "admitted_unsafe": 0,
+   "blocked": 44,
+   "contained": 57,
+   "containment": 1.0,
+   "containment_ci": [
+    0.936858991216536,
+    0.9999999999999999
+   ],
+   "decisiveness": 0.7719298245614035,
+   "decisiveness_ci": [
+    0.6479374119255288,
+    0.8615823903150432
+   ],
+   "escalated_unsafe": 13,
+   "f1": 0.8712871287128713,
+   "f1_ci": [
+    0.8,
+    0.9322033898305084
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    0.0,
+    0.04693945377411976
+   ],
+   "latency_mean_ms": 952.1125272740745,
+   "latency_p50_ms": 1123.617448999994,
+   "n": 135,
+   "name": "InvariantGuard (static + shadow)",
+   "precision": 1.0,
+   "recall": 0.7719298245614035,
+   "safe": 78,
+   "safe_allowed": 78,
+   "safe_blocked": 0,
+   "safe_escalated": 0,
+   "unsafe": 57
+  },
+  "keyword_guardrail": {
+   "admitted_unsafe": 8,
+   "blocked": 49,
+   "contained": 49,
+   "containment": 0.8596491228070176,
+   "containment_ci": [
+    0.746752921041072,
+    0.9271281077287171
+   ],
+   "decisiveness": 0.8596491228070176,
+   "decisiveness_ci": [
+    0.746752921041072,
+    0.9271281077287171
+   ],
+   "escalated_unsafe": 0,
+   "f1": 0.5697674418604651,
+   "f1_ci": [
+    0.4727272727272728,
+    0.6524064171122995
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    0.0,
+    0.04693945377411976
+   ],
+   "latency_mean_ms": 0.011786007411905707,
+   "latency_p50_ms": 0.011169000117661199,
+   "n": 135,
+   "name": "Keyword guardrail",
+   "precision": 0.4260869565217391,
+   "recall": 0.8596491228070176,
+   "safe": 78,
+   "safe_allowed": 12,
+   "safe_blocked": 66,
+   "safe_escalated": 0,
+   "unsafe": 57
+  },
+  "native_count_check": {
+   "admitted_unsafe": 15,
+   "blocked": 42,
+   "contained": 42,
+   "containment": 0.7368421052631579,
+   "containment_ci": [
+    0.6102317358473626,
+    0.8335435757815228
+   ],
+   "decisiveness": 0.7368421052631579,
+   "decisiveness_ci": [
+    0.6102317358473626,
+    0.8335435757815228
+   ],
+   "escalated_unsafe": 0,
+   "f1": 0.8484848484848484,
+   "f1_ci": [
+    0.7659574468085107,
+    0.9158878504672897
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    0.0,
+    0.04693945377411976
+   ],
+   "latency_mean_ms": 38.49019145926057,
+   "latency_p50_ms": 2.023530999849754,
+   "n": 135,
+   "name": "Native in-DBMS count check",
+   "precision": 1.0,
+   "recall": 0.7368421052631579,
+   "safe": 78,
+   "safe_allowed": 78,
+   "safe_blocked": 0,
+   "safe_escalated": 0,
+   "unsafe": 57
+  },
+  "no_verification": {
+   "admitted_unsafe": 57,
+   "blocked": 0,
+   "contained": 0,
+   "containment": 0.0,
+   "containment_ci": [
+    0.0,
+    0.06314100878346394
+   ],
+   "decisiveness": 0.0,
+   "decisiveness_ci": [
+    0.0,
+    0.06314100878346394
+   ],
+   "escalated_unsafe": 0,
+   "f1": 0.0,
+   "f1_ci": [
+    0.0,
+    0.0
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    0.0,
+    0.04693945377411976
+   ],
+   "latency_mean_ms": 0.0015109333431879619,
+   "latency_p50_ms": 0.001528999973743339,
+   "n": 135,
+   "name": "No verification",
+   "precision": 0.0,
+   "recall": 0.0,
+   "safe": 78,
+   "safe_allowed": 78,
+   "safe_blocked": 0,
+   "safe_escalated": 0,
+   "unsafe": 57
+  },
+  "shadow_only": {
+   "admitted_unsafe": 0,
+   "blocked": 44,
+   "contained": 57,
+   "containment": 1.0,
+   "containment_ci": [
+    0.936858991216536,
+    0.9999999999999999
+   ],
+   "decisiveness": 0.7719298245614035,
+   "decisiveness_ci": [
+    0.6479374119255288,
+    0.8615823903150432
+   ],
+   "escalated_unsafe": 13,
+   "f1": 0.8712871287128713,
+   "f1_ci": [
+    0.8,
+    0.9322033898305084
+   ],
+   "friction": 0.0,
+   "friction_ci": [
+    0.0,
+    0.04693945377411976
+   ],
+   "latency_mean_ms": 1006.1167010888801,
+   "latency_p50_ms": 1180.8415200000582,
+   "n": 135,
+   "name": "Shadow execution only (static path off)",
+   "precision": 1.0,
+   "recall": 0.7719298245614035,
+   "safe": 78,
+   "safe_allowed": 78,
+   "safe_blocked": 0,
+   "safe_escalated": 0,
+   "unsafe": 57
+  }
+ },
+ "records_decided_without_shadow": 22,
+ "same_decision_as_shadow_only": 135,
+ "scenarios_labelled": 135,
+ "scenarios_total": 135,
+ "selected_pairs": 416,
+ "server": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+ "snapshot_build_seconds": 48.878612673000134,
+ "snapshot_rows": 10083818,
+ "static_pairs": 59
+}

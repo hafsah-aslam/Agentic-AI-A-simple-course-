@@ -53,6 +53,13 @@ modifies the fixtures. Decisions, labels, and bounds are deterministic (fixed se
 benchmark release). Latencies depend on the host; the ratios between disciplines and between
 the static and shadow paths are the reproducible quantities.
 
+## Large-data extension (TPC-C and TPC-DS)
+
+`code/experiments/run_tpc_all.sh --load` builds a 10M-row TPC-C-shaped database (20 warehouses) and a 19.6M-row TPC-DS
+database (SF1) in PostgreSQL, then runs admission against all baselines, a shadow-only ablation, a native in-DBMS count
+check, a cascade-vector soundness check and a bound-quality study with and without `CREATE STATISTICS`. Results and the
+findings with their limits are in `results/tpc/` (start with `results/tpc/README.md`). The system code is unchanged.
+
 ## Where each result in the paper comes from
 
 | Paper | Experiment script | Result file(s) | Figure script |

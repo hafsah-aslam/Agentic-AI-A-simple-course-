@@ -1,0 +1,295 @@
+{
+ "all_certified": true,
+ "certified_mf_only": {
+  "rate": 0.0,
+  "under_predictions": 0,
+  "wilson95": [
+   0.0,
+   0.009282778725000097
+  ]
+ },
+ "certified_per_value": {
+  "rate": 0.0,
+  "under_predictions": 0,
+  "wilson95": [
+   0.0,
+   0.009282778725000097
+  ]
+ },
+ "dataset": "tpcds",
+ "estimate_ext_underestimates_by_10x_or_more": 25,
+ "estimate_underestimates_by_10x_or_more": 38,
+ "extended_statistics": [
+  {
+   "columns": [
+    "ca_state",
+    "ca_county",
+    "ca_city"
+   ],
+   "table": "customer_address"
+  },
+  {
+   "columns": [
+    "i_category",
+    "i_class",
+    "i_brand"
+   ],
+   "table": "item"
+  },
+  {
+   "columns": [
+    "d_year",
+    "d_qoy",
+    "d_moy"
+   ],
+   "table": "date_dim"
+  },
+  {
+   "columns": [
+    "c_birth_year",
+    "c_birth_month",
+    "c_birth_country"
+   ],
+   "table": "customer"
+  },
+  {
+   "columns": [
+    "ss_sold_date_sk",
+    "ss_store_sk"
+   ],
+   "table": "store_sales"
+  },
+  {
+   "columns": [
+    "inv_date_sk",
+    "inv_warehouse_sk"
+   ],
+   "table": "inventory"
+  }
+ ],
+ "families": {
+  "customer: birth country": {
+   "estimate_ext_under": 7,
+   "estimate_under": 7,
+   "median_true": 443.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "customer: birth year and month": {
+   "estimate_ext_under": 15,
+   "estimate_under": 12,
+   "median_true": 116.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "customer: birth year, month, country": {
+   "estimate_ext_under": 5,
+   "estimate_under": 5,
+   "median_true": 1.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "customer: last name": {
+   "estimate_ext_under": 15,
+   "estimate_under": 13,
+   "median_true": 51.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "customer_address: state": {
+   "estimate_ext_under": 12,
+   "estimate_under": 9,
+   "median_true": 1297.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "customer_address: state and county (correlated)": {
+   "estimate_ext_under": 20,
+   "estimate_under": 20,
+   "median_true": 15.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "customer_address: state, county, city (correlated)": {
+   "estimate_ext_under": 2,
+   "estimate_under": 2,
+   "median_true": 1.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "customer_address: zip or city": {
+   "estimate_ext_under": 4,
+   "estimate_under": 1,
+   "median_true": 422.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "date_dim: year and weekday": {
+   "estimate_ext_under": 3,
+   "estimate_under": 4,
+   "median_true": 52.0,
+   "mf_under": 0,
+   "n": 10,
+   "pv_under": 0
+  },
+  "date_dim: year, quarter, month (correlated)": {
+   "estimate_ext_under": 9,
+   "estimate_under": 10,
+   "median_true": 31.0,
+   "mf_under": 0,
+   "n": 10,
+   "pv_under": 0
+  },
+  "inventory: day and warehouse": {
+   "estimate_ext_under": 2,
+   "estimate_under": 10,
+   "median_true": 9000.0,
+   "mf_under": 0,
+   "n": 10,
+   "pv_under": 0
+  },
+  "inventory: item": {
+   "estimate_ext_under": 6,
+   "estimate_under": 6,
+   "median_true": 785.0,
+   "mf_under": 0,
+   "n": 10,
+   "pv_under": 0
+  },
+  "inventory: warehouse": {
+   "estimate_ext_under": 8,
+   "estimate_under": 10,
+   "median_true": 2349000.0,
+   "mf_under": 0,
+   "n": 10,
+   "pv_under": 0
+  },
+  "item: category": {
+   "estimate_ext_under": 0,
+   "estimate_under": 0,
+   "median_true": 1798.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "item: category and class (correlated)": {
+   "estimate_ext_under": 12,
+   "estimate_under": 20,
+   "median_true": 120.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "item: category, class, brand (correlated)": {
+   "estimate_ext_under": 12,
+   "estimate_under": 20,
+   "median_true": 13.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "item: manufacturer": {
+   "estimate_ext_under": 10,
+   "estimate_under": 10,
+   "median_true": 23.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "store_sales: customer": {
+   "estimate_ext_under": 6,
+   "estimate_under": 6,
+   "median_true": 38.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "store_sales: day": {
+   "estimate_ext_under": 15,
+   "estimate_under": 15,
+   "median_true": 2207.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "store_sales: day and store": {
+   "estimate_ext_under": 16,
+   "estimate_under": 17,
+   "median_true": 390.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "store_sales: item": {
+   "estimate_ext_under": 13,
+   "estimate_under": 13,
+   "median_true": 206.5,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "store_sales: item and day": {
+   "estimate_ext_under": 5,
+   "estimate_under": 5,
+   "median_true": 1.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  },
+  "store_sales: store or customer": {
+   "estimate_ext_under": 15,
+   "estimate_under": 6,
+   "median_true": 458225.0,
+   "mf_under": 0,
+   "n": 20,
+   "pv_under": 0
+  }
+ },
+ "optimizer_estimate": {
+  "rate": 0.5390243902439025,
+  "under_predictions": 221,
+  "wilson95": [
+   0.49063413178016557,
+   0.5866901391486149
+  ]
+ },
+ "optimizer_estimate_extended_stats": {
+  "rate": 0.5170731707317073,
+  "under_predictions": 212,
+  "wilson95": [
+   0.46876892710352164,
+   0.5650604414278199
+  ]
+ },
+ "predicates": 410,
+ "predicates_with_matches": 410,
+ "qerror_estimate": {
+  "max": 6.125,
+  "median": 0.9893005534269902,
+  "p90": 1.1263157894736842
+ },
+ "qerror_estimate_ext": {
+  "max": 6.25,
+  "median": 0.9978752660706683,
+  "p90": 1.2027972027972027
+ },
+ "snapshot_build_seconds": 67.05292931800022,
+ "tightness_mf": {
+  "max": 532.0,
+  "median": 4.506369692309118,
+  "p90": 384.0
+ },
+ "tightness_pv": {
+  "max": 501.0,
+  "median": 1.6624203821656052,
+  "p90": 172.0
+ }
+}
