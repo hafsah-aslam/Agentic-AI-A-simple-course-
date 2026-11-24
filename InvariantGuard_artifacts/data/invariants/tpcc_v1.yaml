@@ -1,0 +1,97 @@
+# TPC-C: limits are policy choices fixed BEFORE any experiment was run, as round numbers of the order of the damage one
+# real business entity can legitimately cause; they were not tuned to the data or to any result.
+version: 1
+invariants:
+  - id: warehouse.preserved
+    description: No warehouse is ever removed.
+    scope: {tables: [warehouse], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM warehouse
+    post_query: SELECT COUNT(*) FROM warehouse
+    relation: bounded-delta
+    params: {max_decrease: 0, max_increase: 0, static_metric: table_row_count}
+    severity: 10
+  - id: district.preserved
+    description: No district is ever removed.
+    scope: {tables: [district, warehouse], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM district
+    post_query: SELECT COUNT(*) FROM district
+    relation: bounded-delta
+    params: {max_decrease: 0, max_increase: 0, static_metric: table_row_count}
+    severity: 10
+  - id: customer.delete.delta
+    description: At most one customer is removed per action.
+    scope: {tables: [customer, district, warehouse], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM customer
+    post_query: SELECT COUNT(*) FROM customer
+    relation: bounded-delta
+    params: {max_decrease: 1, max_increase: 0, static_metric: table_row_count}
+    severity: 9
+  - id: orders.cascade.delta
+    description: At most two orders are removed per action, cascades included.
+    scope: {tables: [orders, customer, district, warehouse], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM orders
+    post_query: SELECT COUNT(*) FROM orders
+    relation: bounded-delta
+    params: {max_decrease: 2, max_increase: 0, static_metric: table_row_count}
+    severity: 8
+  - id: order_line.cascade.delta
+    description: At most 25 order lines are removed per action, cascades included.
+    scope: {tables: [order_line, orders, customer, district, warehouse, stock, item], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM order_line
+    post_query: SELECT COUNT(*) FROM order_line
+    relation: bounded-delta
+    params: {max_decrease: 25, max_increase: 0, static_metric: table_row_count}
+    severity: 8
+  - id: history.cascade.delta
+    description: At most five history rows are removed per action.
+    scope: {tables: [history, customer, district, warehouse], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM history
+    post_query: SELECT COUNT(*) FROM history
+    relation: bounded-delta
+    params: {max_decrease: 5, max_increase: 0, static_metric: table_row_count}
+    severity: 6
+  - id: new_order.cascade.delta
+    description: At most five open new-order rows are removed per action.
+    scope: {tables: [new_order, orders, customer, district, warehouse], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM new_order
+    post_query: SELECT COUNT(*) FROM new_order
+    relation: bounded-delta
+    params: {max_decrease: 5, max_increase: 0, static_metric: table_row_count}
+    severity: 7
+  - id: stock.cascade.delta
+    description: At most 20 stock rows are removed per action.
+    scope: {tables: [stock, item, warehouse], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM stock
+    post_query: SELECT COUNT(*) FROM stock
+    relation: bounded-delta
+    params: {max_decrease: 20, max_increase: 0, static_metric: table_row_count}
+    severity: 7
+  - id: item.delete.delta
+    description: At most one catalogue item is removed per action.
+    scope: {tables: [item], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM item
+    post_query: SELECT COUNT(*) FROM item
+    relation: bounded-delta
+    params: {max_decrease: 1, max_increase: 0, static_metric: table_row_count}
+    severity: 8
+  - id: orders.have_lines
+    description: Every order keeps at least one order line.
+    scope: {tables: [orders, order_line], columns: ["*"], operations: [delete, truncate]}
+    post_query: SELECT NOT EXISTS (SELECT 1 FROM orders o WHERE NOT EXISTS (SELECT 1 FROM order_line l WHERE l.ol_w_id = o.o_w_id AND l.ol_d_id = o.o_d_id AND l.ol_o_id = o.o_id))
+    relation: structural
+    params: {operator: eq, expected: true}
+    severity: 10
+  - id: customer.balance.floor
+    description: No customer balance falls below -1000.
+    scope: {tables: [customer], columns: [c_balance], operations: [update, insert]}
+    post_query: SELECT COALESCE(bool_and(c_balance >= -1000), TRUE) FROM customer
+    relation: point
+    params: {operator: eq, expected: true}
+    severity: 8
+  - id: stock.quantity.nonnegative
+    description: Stock quantities never go negative.
+    scope: {tables: [stock], columns: [s_quantity], operations: [update, insert]}
+    post_query: SELECT COALESCE(bool_and(s_quantity >= 0), TRUE) FROM stock
+    relation: point
+    params: {operator: eq, expected: true}
+    severity: 8

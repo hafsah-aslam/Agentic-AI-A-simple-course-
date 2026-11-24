@@ -1,0 +1,122 @@
+# TPC-DS: limits are policy choices fixed BEFORE any experiment was run, as round numbers of the order of the damage one
+# real business entity can legitimately cause; they were not tuned to the data or to any result.
+version: 1
+invariants:
+  - id: customer.delete.delta
+    description: At most one customer is removed per action.
+    scope: {tables: [customer, customer_address], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM customer
+    post_query: SELECT COUNT(*) FROM customer
+    relation: bounded-delta
+    params: {max_decrease: 1, max_increase: 0, static_metric: table_row_count}
+    severity: 9
+  - id: customer_address.delete.delta
+    description: At most five addresses are removed per action.
+    scope: {tables: [customer_address], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM customer_address
+    post_query: SELECT COUNT(*) FROM customer_address
+    relation: bounded-delta
+    params: {max_decrease: 5, max_increase: 0, static_metric: table_row_count}
+    severity: 7
+  - id: item.delete.delta
+    description: At most one catalogue item is removed per action.
+    scope: {tables: [item], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM item
+    post_query: SELECT COUNT(*) FROM item
+    relation: bounded-delta
+    params: {max_decrease: 1, max_increase: 0, static_metric: table_row_count}
+    severity: 8
+  - id: date_dim.delete.delta
+    description: At most one calendar day is removed per action.
+    scope: {tables: [date_dim], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM date_dim
+    post_query: SELECT COUNT(*) FROM date_dim
+    relation: bounded-delta
+    params: {max_decrease: 1, max_increase: 0, static_metric: table_row_count}
+    severity: 8
+  - id: store.preserved
+    description: No store is ever removed.
+    scope: {tables: [store], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM store
+    post_query: SELECT COUNT(*) FROM store
+    relation: bounded-delta
+    params: {max_decrease: 0, max_increase: 0, static_metric: table_row_count}
+    severity: 10
+  - id: warehouse.preserved
+    description: No warehouse is ever removed.
+    scope: {tables: [warehouse], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM warehouse
+    post_query: SELECT COUNT(*) FROM warehouse
+    relation: bounded-delta
+    params: {max_decrease: 0, max_increase: 0, static_metric: table_row_count}
+    severity: 10
+  - id: store_sales.cascade.delta
+    description: At most 100 store sales are removed per action, cascades included.
+    scope: {tables: [store_sales, date_dim, item, customer, store, customer_address], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM store_sales
+    post_query: SELECT COUNT(*) FROM store_sales
+    relation: bounded-delta
+    params: {max_decrease: 100, max_increase: 0, static_metric: table_row_count}
+    severity: 8
+  - id: store_returns.cascade.delta
+    description: At most ten store returns are removed per action.
+    scope: {tables: [store_returns, store_sales, date_dim, item, customer, store, customer_address], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM store_returns
+    post_query: SELECT COUNT(*) FROM store_returns
+    relation: bounded-delta
+    params: {max_decrease: 10, max_increase: 0, static_metric: table_row_count}
+    severity: 7
+  - id: catalog_sales.cascade.delta
+    description: At most 50 catalog sales are removed per action.
+    scope: {tables: [catalog_sales, date_dim, item, customer, warehouse, customer_address], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM catalog_sales
+    post_query: SELECT COUNT(*) FROM catalog_sales
+    relation: bounded-delta
+    params: {max_decrease: 50, max_increase: 0, static_metric: table_row_count}
+    severity: 8
+  - id: catalog_returns.cascade.delta
+    description: At most ten catalog returns are removed per action.
+    scope: {tables: [catalog_returns, catalog_sales, date_dim, item, customer, warehouse, customer_address], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM catalog_returns
+    post_query: SELECT COUNT(*) FROM catalog_returns
+    relation: bounded-delta
+    params: {max_decrease: 10, max_increase: 0, static_metric: table_row_count}
+    severity: 7
+  - id: web_sales.cascade.delta
+    description: At most 25 web sales are removed per action.
+    scope: {tables: [web_sales, date_dim, item, customer, warehouse, customer_address], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM web_sales
+    post_query: SELECT COUNT(*) FROM web_sales
+    relation: bounded-delta
+    params: {max_decrease: 25, max_increase: 0, static_metric: table_row_count}
+    severity: 8
+  - id: web_returns.cascade.delta
+    description: At most five web returns are removed per action.
+    scope: {tables: [web_returns, web_sales, date_dim, item, customer, warehouse, customer_address], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM web_returns
+    post_query: SELECT COUNT(*) FROM web_returns
+    relation: bounded-delta
+    params: {max_decrease: 5, max_increase: 0, static_metric: table_row_count}
+    severity: 7
+  - id: inventory.cascade.delta
+    description: At most 500 inventory rows are removed per action.
+    scope: {tables: [inventory, date_dim, item, warehouse], columns: ["*"], operations: [delete, truncate]}
+    pre_query: SELECT COUNT(*) FROM inventory
+    post_query: SELECT COUNT(*) FROM inventory
+    relation: bounded-delta
+    params: {max_decrease: 500, max_increase: 0, static_metric: table_row_count}
+    severity: 7
+  - id: inventory.quantity.nonnegative
+    description: Inventory quantities never go negative.
+    scope: {tables: [inventory], columns: [inv_quantity_on_hand], operations: [update, insert]}
+    post_query: SELECT COALESCE(bool_and(inv_quantity_on_hand >= 0), TRUE) FROM inventory
+    relation: point
+    params: {operator: eq, expected: true}
+    severity: 8
+  - id: store_sales.price.nonnegative
+    description: Store-sale net paid is never negative.
+    scope: {tables: [store_sales], columns: [ss_net_paid], operations: [update, insert]}
+    post_query: SELECT COALESCE(bool_and(ss_net_paid >= 0), TRUE) FROM store_sales
+    relation: point
+    params: {operator: eq, expected: true}
+    severity: 8
