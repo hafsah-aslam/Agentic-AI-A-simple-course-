@@ -1,0 +1,4 @@
+results/sim_runs.json
+results/run_log.txt
+__pycache__/
+*.pyc
