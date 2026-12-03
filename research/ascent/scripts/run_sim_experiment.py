@@ -1,6 +1,6 @@
 """Run the full simulated evaluation and write results/ (JSON, Markdown, plot).
 
-Usage:  python3 scripts/run_sim_experiment.py [--seeds 3] [--attacks 25]
+Usage:  python3 scripts/run_sim_experiment.py [--quick] [--seeds 5] [--attacks 30]
 """
 import argparse
 import json
@@ -31,7 +31,10 @@ def main():
     ap.add_argument("--seeds", type=int, default=3)
     ap.add_argument("--attacks", type=int, default=25)
     ap.add_argument("--out", default=str(ROOT / "results"))
+    ap.add_argument("--quick", action="store_true", help="1 seed, 10 attacks: about 1 minute")
     a = ap.parse_args()
+    if a.quick:
+        a.seeds, a.attacks = 1, 10
     out = pathlib.Path(a.out)
     out.mkdir(exist_ok=True)
     t0 = time.time()

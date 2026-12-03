@@ -24,8 +24,9 @@ Research prototype for the ASCENT design (detect credential-based lateral moveme
 ## Run
 
 ```bash
-pip install numpy matplotlib
+pip install -r requirements.txt
 python3 tests/test_smoke.py
+python3 scripts/run_sim_experiment.py --quick                    # ~1 min
 python3 scripts/run_sim_experiment.py --seeds 5 --attacks 30   # ~6 min on 4 cores
 ```
 
