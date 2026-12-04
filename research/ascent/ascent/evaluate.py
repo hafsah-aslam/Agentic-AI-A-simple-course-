@@ -32,7 +32,8 @@ def merge(*lists):
     return list(heapq.merge(*[sorted(x, key=lambda e: e.t) for x in lists], key=lambda e: e.t))
 
 
-STATS = {"gain": -1, "evalue": -2}   # index of the statistic in a hop record
+STATS = {"gain": -3, "evalue": -4, "seek": -2, "comb": -1}   # index in a hop record
+KEY = {"gain": "ascent", "evalue": "ascent_e", "seek": "ascent_seek", "comb": "ascent_comb"}
 
 
 def first_cross(hops, lam, idx=-1, t0=-1.0):
@@ -49,7 +50,7 @@ def chain_max(K, idx, t0):
 
 def ascent_thresholds(det, idx, t0, days):
     vals = sorted((m for K in det.chains if (m := chain_max(K, idx, t0)) is not None), reverse=True)
-    floor = 1.0 if idx == -2 else 0.0
+    floor = 1.0 if idx == STATS["evalue"] else 0.0
     out = {}
     for A in BUDGETS:
         k = int(A * days)
@@ -68,7 +69,8 @@ def jitter(scored, seed):
     return [(s + 1e-6 * r.random(), e) for s, e in scored]
 
 
-def run(seed=0, n_attacks=25, variants=("noisy", "mimic", "slow"), gamma=0.5, sim_kw=None, verbose=True):
+def run(seed=0, n_attacks=25, variants=("noisy", "mimic", "slow", "ambush"), gamma=0.5, sim_kw=None,
+        verbose=True, seek=True):
     sim_kw = sim_kw or {}
     env = build_env(seed=seed)
     evs = gen_benign(env, range(0, TEST[1]), seed=seed + 1, **sim_kw)
@@ -79,7 +81,7 @@ def run(seed=0, n_attacks=25, variants=("noisy", "mimic", "slow"), gamma=0.5, si
     res = {"seed": seed, "gamma": gamma, "sim_kw": sim_kw, "n_events_per_day": len(evs) / TEST[1]}
 
     # ---------------- ASCENT
-    det = AscentCore(env, gamma=gamma)
+    det = AscentCore(env, gamma=gamma, seek=seek)
     det.fit_home(window(evs, *FIT))
     det.collect, det.collect_from = defaultdict(list), CAL[0] * DAY
     det.run(window(evs, 0, CAL[1]))
@@ -137,15 +139,15 @@ def run(seed=0, n_attacks=25, variants=("noisy", "mimic", "slow"), gamma=0.5, si
             a.run(stream)
             chains = [K for K in a.chains if aid in K.labels]
             for st, idx in STATS.items():
-                key = "ascent" if st == "gain" else "ascent_e"
+                key = KEY[st]
                 for A in BUDGETS:
                     tc = [first_cross(K.hops, lam[st][A], idx, day0 * DAY) for K in chains]
                     tc = [t for t in tc if t is not None]
                     t = min(tc) if tc else None
                     row[f"{key}@{A}"] = t is not None and t <= meta["t_final"]
                     row[f"{key}_before@{A}"] = t is not None and t < meta["t_final"]
-            row["ascent_hops"] = [(round(h[0] / 3600, 2), str(h[1]), str(h[2]), str(h[3]), h[4], h[8], round(h[10], 2))
-                                  for K in chains for h in K.hops if h[0] >= day0 * DAY][:12]
+            row["ascent_hops"] = [(round(h[0] / 3600, 2), str(h[1]), str(h[2]), str(h[3]), h[4], h[8], round(h[10], 2), round(h[11], 2), round(h[12], 2))
+                                  for K in chains for h in K.hops if h[0] >= day0 * DAY and h[7] in (aid, "support")][:12]
             for mode, (bsnap, tau) in bases.items():
                 scored = jitter(bsnap.run(atk), seed + 2 + i)
                 atk_scores = [(e.step, s) for s, e in scored if e.label == aid]
@@ -161,7 +163,7 @@ def run(seed=0, n_attacks=25, variants=("noisy", "mimic", "slow"), gamma=0.5, si
     for variant in variants:
         rows = [r for r in per if r["variant"] == variant]
         summ[variant] = {k: {A: float(np.mean([r[f"{k}@{A}"] for r in rows])) for A in BUDGETS}
-                         for k in ("ascent", "ascent_before", "ascent_e", "ascent_e_before",
-                                   "struct", "struct_before", "triple", "triple_before")}
+                         for k in [x for st in STATS for x in (KEY[st], KEY[st] + "_before")]
+                         + ["struct", "struct_before", "triple", "triple_before"]}
     res["recall"] = summ
     return res

@@ -15,8 +15,13 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from ascent.evaluate import BENIGN, BUDGETS, run  # noqa: E402
 
-DETS = [("ascent", "ASCENT-core (gain CUSUM)"), ("ascent_e", "ASCENT e-value (conformal)"),
+DETS = [("ascent_comb", "ASCENT + Session-Seeking (combined)"), ("ascent_seek", "Session-Seeking Test only (NEW)"),
+        ("ascent", "ASCENT-core (gain CUSUM)"), ("ascent_e", "ASCENT e-value (conformal)"),
         ("struct", "Edge-rarity, structural (Euler-like proxy)"), ("triple", "Triple novelty (first-seen style)")]
+FA_KEY = {"ascent": "ascent_gain_fa_per_day", "ascent_e": "ascent_evalue_fa_per_day",
+          "ascent_seek": "ascent_seek_fa_per_day", "ascent_comb": "ascent_comb_fa_per_day",
+          "struct": "struct_fa_per_day", "triple": "triple_fa_per_day"}
+VARIANTS = ("noisy", "mimic", "slow", "ambush")
 
 
 def _job(args):
@@ -63,9 +68,8 @@ def main():
             hdr = "| Detector | Variant | " + " | ".join(f"@{A}/day" for A in BUDGETS) + " |"
             lines += [hdr, "|" + "---|" * (len(BUDGETS) + 2)]
             for key, name in DETS:
-                fa_key = {"ascent": "ascent_gain_fa_per_day", "ascent_e": "ascent_evalue_fa_per_day",
-                          "struct": "struct_fa_per_day", "triple": "triple_fa_per_day"}[key]
-                for v in ("noisy", "mimic", "slow"):
+                fa_key = FA_KEY[key]
+                for v in VARIANTS:
                     vals = [np.mean([r["recall"][v][f"{key}_before"][A] for r in rs]) for A in BUDGETS]
                     lines.append(f"| {name} | {v} | " + " | ".join(f"{x:.2f}" for x in vals) + " |")
                 fa = [np.mean([r[fa_key][A] for r in rs]) for A in BUDGETS]
@@ -83,14 +87,13 @@ def main():
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
-        fig, axes = plt.subplots(2, 3, figsize=(13, 7), sharey=True)
+        fig, axes = plt.subplots(2, 4, figsize=(17, 7), sharey=True)
         for i, bname in enumerate(BENIGN):
             rs = [r for r in runs if r["benign"] == bname and r["gamma"] == 0.5]
-            for j, v in enumerate(("noisy", "mimic", "slow")):
+            for j, v in enumerate(VARIANTS):
                 ax = axes[i, j]
                 for key, name in DETS:
-                    fa_key = {"ascent": "ascent_gain_fa_per_day", "ascent_e": "ascent_evalue_fa_per_day",
-                              "struct": "struct_fa_per_day", "triple": "triple_fa_per_day"}[key]
+                    fa_key = FA_KEY[key]
                     x = [np.mean([r[fa_key][A] for r in rs]) for A in BUDGETS]
                     y = [np.mean([r["recall"][v][f"{key}_before"][A] for r in rs]) for A in BUDGETS]
                     ax.plot(x, y, marker="o", label=name)

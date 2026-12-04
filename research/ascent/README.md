@@ -36,9 +36,47 @@ Real data, once downloaded from https://csr.lanl.gov/data/cyber1/ (form asks for
 python3 scripts/gate1_lanl.py --auth auth.txt.gz --redteam redteam.txt.gz --out results/gate1.json
 ```
 
+## New component: the Session-Seeking Test (SST)
+
+Attackers move **toward machines where a more powerful account is currently logged in**,
+because that is where a stronger credential can be stolen ("user hunting", BloodHound
+`HasSession`). Benign users and admins choose targets by their task, not by where other
+admins happen to be logged in.
+
+For every move a credential chain makes to a host `d` (`AscentCore.seek_llr` in `ascent/detect.py`):
+
+1. **Options:** hosts the chain's credentials can log into, *of the same class as d*
+   (workstations vs. servers), so host types that always hold service secrets don't count.
+2. **q:** fraction of those options that currently hold, in memory, a credential that would
+   raise the chain's privilege value by ≥ 0.5 bit (from the credential exposure ledger).
+3. **Evidence:** if `d` is one of them, `log2(ρ/q)` bits, otherwise `log2((1−ρ)/(1−q))`
+   (ρ = 0.5 = assumed attacker seek rate). Accumulated per chain with a CUSUM.
+
+It needs only authentication logs and the privilege graph, gives evidence on hops with
+**zero** privilege gain (credential reuse that mimics the owner), and is cheap. Its known
+blind spot is an **ambush** (move first, wait for the admin to arrive), which the privilege
+gain/lookahead signal covers. Prior work we know of detects session *enumeration*
+(reconnaissance queries); we found none that tests *movement choices* against where
+privileged sessions currently live. **This still needs a proper literature check.**
+
 ## What the simulation showed (see `results/sim_results.md`)
 
-1. **Lookahead matters a lot.** With noisy benign traffic, ASCENT-core finds 92–98% of
+Realistic ("noisy") benign traffic, lookahead γ = 0.5, recall before tier-0:
+
+| Detector | session-chasing attacks @0.25 FA/day | ambush @0.25 | ambush @1 | measured FA/day (@0.25 / @1) |
+|---|---|---|---|---|
+| **Session-Seeking only (new)** | **0.90–0.99** | 0.01 | 0.01 | 0.05 / 0.05 |
+| Privilege gain only | 0.00–0.16 | 0.00 | 1.00 | 0.21 / 0.95 |
+| **Combined** | **0.90–0.99** | 0.01 | **0.97** | 0.10 / 1.10 |
+| Triple novelty | ≤ 0.01 | 0.02 | 0.11 | 0.31 / 1.00 |
+
+Caveat: the simulated attacker (except `ambush`) chases sessions by construction, so this
+shows the test works *if* real attackers do, not *that* they do. Checking that on the LANL red
+team and an independent lab red team is the key next experiment.
+
+Earlier findings:
+
+1. **Lookahead matters a lot** for the gain statistic. With noisy benign traffic, ASCENT-core finds 92–98% of
    attacks before tier-0 at ~1 false alert/day with γ=0.5, and almost nothing below
    5 alerts/day with γ=0. Scoring "the chain now controls a host holding a stronger
    credential" is what separates attacks from benign admin hops in this simulator.

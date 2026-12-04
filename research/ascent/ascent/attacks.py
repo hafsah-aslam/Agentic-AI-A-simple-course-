@@ -12,6 +12,9 @@ Variants
           session, Kerberos, and every target chosen to minimise the baseline's
           rarity score (route through the most common-looking edges)
   slow  : noisy, but steps spread over ~12 days
+  ambush: evades the Session-Seeking Test: moves H to W2 while NO stronger
+          credential is there, then waits for the server admin to log on to W2
+          and steals it (in-session, Kerberos, rarity-minimising targets)
 Only the 'support' sessions (helpdesk ticket on W1, admin logon on W2) are
 benign activity we force to happen so the path exists; they are labelled
 'support' and counted as benign.
@@ -27,7 +30,7 @@ def make_attack(env, rng, aid, variant, day0, rarity=None, n_cand=15):
     w1 = env.home[u]
     hd = rng.choice([p for p, r in env.role.items() if r == "helpdesk"])
     sa = rng.choice([p for p, r in env.role.items() if r == "srvadmin"])
-    mimic = variant == "mimic"
+    mimic = variant in ("mimic", "ambush")
     pkg = "Kerberos" if mimic else "NTLM"
     gap = (lambda: rng.uniform(3, 5) * DAY) if variant == "slow" else (lambda: 0.0)
 
@@ -44,11 +47,18 @@ def make_attack(env, rng, aid, variant, day0, rarity=None, n_cand=15):
     # --- support: server admin logged on at W2's desk around the time H is used
     cands = [w for w in rng.choice(env.user_ws, n_cand, replace=False) if w != w1]
     w2 = pick(cands, hd, w1)
-    _session(out, ta - 10 * MIN, sa, w2, w2, "Kerberos", LT_INTERACTIVE, 3 * HOUR, "support")
+    if variant == "ambush":   # admin arrives on W2 only AFTER the attacker is there
+        ts = ta + rng.uniform(1, 6) * HOUR
+        _session(out, ts, sa, w2, w2, "Kerberos", LT_INTERACTIVE, 1 * HOUR, "support")
+    else:
+        _session(out, ta - 10 * MIN, sa, w2, w2, "Kerberos", LT_INTERACTIVE, 3 * HOUR, "support")
     # step 0: H from W1 -> W2
     out.append(Ev(ta, hd, w1, w2, pkg, LT_NETWORK, "logon", aid, 0))
     # step 1: S from W2 -> server holding svc_backup's secret
-    tb = ta + (rng.uniform(5, 60) * MIN if mimic else 3 * HOUR + rng.uniform(10, 120) * MIN)
+    if variant == "ambush":
+        tb = ts + rng.uniform(5, 50) * MIN
+    else:
+        tb = ta + (rng.uniform(5, 60) * MIN if mimic else 3 * HOUR + rng.uniform(10, 120) * MIN)
     if variant == "slow":
         tb = ta + gap()
         # S must have been harvested while live; the hash stays valid afterwards

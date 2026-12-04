@@ -63,6 +63,8 @@ class Chain:
     M: float = 1.0
     maxM: float = 1.0
     G: float = 0.0          # accumulated privilege gain (ASCENT-core CUSUM statistic)
+    S: float = 0.0          # Session-Seeking Test CUSUM (bits)
+    T: float = 0.0          # combined CUSUM: gain + session-seeking evidence
     hops: list = field(default_factory=list)
     alerted_at: float | None = None
     labels: set = field(default_factory=set)
@@ -70,8 +72,10 @@ class Chain:
 
 
 class AscentCore:
-    def __init__(self, env: Env, gamma=0.5, kappa=0.2, n_min=20, lam=float("inf")):
+    def __init__(self, env: Env, gamma=0.5, kappa=0.2, n_min=20, lam=float("inf"),
+                 seek=True, seek_rho=0.5, seek_bits=0.5):
         self.env, self.gamma, self.kappa, self.n_min, self.lam = env, gamma, kappa, n_min, lam
+        self.seek, self.seek_rho, self.seek_bits = seek, seek_rho, seek_bits
         self.cel = Ledger()
         self.home = defaultdict(set)
         self.chains: list[Chain] = []
@@ -133,20 +137,63 @@ class AscentCore:
                 hi = mid
         return (1 + (n - lo)) / (n + 1)
 
-    def score_hop(self, K: Chain, c, src, dpp, e):
+    # ---- NEW: Session-Seeking Test ----------------------------------------
+    def seek_llr(self, K: Chain, c, d, t):
+        """Log-likelihood ratio (bits) that this move was chosen BECAUSE d holds a
+        stronger credential in memory right now.
+
+        Options = hosts the chain's credentials (incl. c) can log into, restricted
+        to the SAME host class as d (workstation vs. server ...), so a host type
+        that always holds service secrets does not count as "seeking".
+        q = fraction of options holding a live credential that would raise the
+        chain's privilege value by >= seek_bits. Benign movement lands on such a
+        host by chance (prob ~ q); a session-hunting attacker does so with prob rho.
+        """
+        if not self.seek:
+            return 0.0
+        cr2 = K.cr | {c}
+        reach = self.reach(cr2)
+        if d not in reach:
+            return 0.0
+        cls = self.env.hosts.get(d)
+        opts = {h for h in reach if self.env.hosts.get(h) == cls}
+        n = len(opts)
+        if n < 2:
+            return 0.0
+        base = 1.0 + self.env.phi_sum(reach)
+        need = base * (2.0 ** self.seek_bits - 1.0)
+        rich = set()
+        for p, recs in self.cel.rec.items():
+            if p in cr2:
+                continue
+            gain = self.env.phi_sum(self.env.admin_to.get(p, frozenset()) - reach)
+            if gain < need:
+                continue
+            for h, r in recs.items():
+                if h in opts and (r[1] or r[3] or t - r[2] <= LINGER):
+                    rich.add(h)
+        q = min(max(len(rich) / n, 1.0 / n), 1.0 - 1.0 / n)
+        rho = self.seek_rho
+        return math.log2(rho / q) if d in rich else math.log2((1 - rho) / (1 - q))
+
+    def score_hop(self, K: Chain, c, src, dpp, e, llr=0.0):
         g = self.group(c, src)
         if self.collect is not None:
-            if e.t >= self.collect_from:
+            if e.t >= self.collect_from and dpp > 0:
                 self.collect[g].append(dpp)
                 self.collect[("*", "*")].append(dpp)
             return
-        K.G += dpp
-        p = self.pvalue(g, dpp)
-        ev = self.kappa * p ** (self.kappa - 1)
-        K.M = ev * max(1.0, K.M)
-        K.maxM = max(K.maxM, K.M)
+        p, ev = 1.0, 1.0
+        if dpp > 0:
+            K.G += dpp
+            p = self.pvalue(g, dpp)
+            ev = self.kappa * p ** (self.kappa - 1)
+            K.M = ev * max(1.0, K.M)
+            K.maxM = max(K.maxM, K.M)
+        K.S = max(0.0, K.S + llr)
+        K.T = max(0.0, K.T + dpp + llr)
         self.n_scored += 1
-        K.hops.append((e.t, c, src, e.dst, round(dpp, 3), round(p, 5), round(ev, 2), e.label, e.step, K.M, K.G))
+        K.hops.append((e.t, c, src, e.dst, round(dpp, 3), round(p, 5), round(ev, 2), e.label, e.step, K.M, K.G, K.S, K.T))
         if K.alerted_at is None and K.M >= self.lam:
             K.alerted_at = e.t
 
@@ -209,6 +256,7 @@ class AscentCore:
         c, s, d, t = e.user, e.src, e.dst, e.t
         K.labels.add(e.label)
         K.last_t = t
+        llr = self.seek_llr(K, c, d, t)        # decided BEFORE the move changes state
         newcr = K.cr | {c}
         if d in self.reach(newcr) and d not in K.ctrl:
             K.ctrl.add(d)
@@ -216,8 +264,8 @@ class AscentCore:
         newphi = self.phi(newcr, K.ctrl, t)
         dphi = newphi - K.phi
         K.cr, K.phi = newcr, max(K.phi, newphi)
-        if dphi > 1e-9:
-            self.score_hop(K, c, s, dphi, e)
+        if dphi > 1e-9 or llr != 0.0:
+            self.score_hop(K, c, s, max(dphi, 0.0), e, llr)
 
     def run(self, evs):
         for e in evs:
