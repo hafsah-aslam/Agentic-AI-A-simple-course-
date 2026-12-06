@@ -82,6 +82,19 @@ Euler (AUC 0.9797, AP 0.02%) and ARGUS (AUC 0.9844, AP 0.09%):
 python3 scripts/lanl_trivial_baselines.py --auth auth.txt.gz --redteam redteam.txt.gz --protocol lmdeval --out results/trivial_lmdeval.json
 ```
 
+**Result under the LMDEval protocol** (358.9M remote LogOn test events, 702 red):
+
+| Detector | AUC | AP |
+|---|---|---|
+| rare source host | **0.981** | 0.005% |
+| new (account, src, dst) | 0.793 | **0.044%** |
+| new (account, dst) | 0.667 | 0.032% |
+| Euler (Larroche Table 5) | 0.980 | 0.02% |
+| ARGUS (Larroche Table 5) | 0.984 | 0.09% |
+
+A one-line rare-source rule ties Euler and ARGUS on AUC; first-seen rules beat Euler on AP and are
+within ~2x of ARGUS. No method exceeds 0.1% AP. Confirms prior audits; used as motivation only.
+
 About 250k lines/s in pure Python (roughly 1 hour for the full file); `--end-day 30` stops after the last
 red-team day.
 
