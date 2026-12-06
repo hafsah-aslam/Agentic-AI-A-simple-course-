@@ -59,6 +59,21 @@ rules may match published detectors.
 python3 scripts/lanl_trivial_baselines.py --auth auth.txt.gz --redteam redteam.txt.gz --out results/trivial_baselines.json
 ```
 
+**Result (full run, 1.04B scored lines, 57 days, 702 red lines matched):**
+
+| Trivial detector | AUC | recall @FPR 1e-2 (alerts/day) | recall @FPR 1e-3 (alerts/day) |
+|---|---|---|---|
+| rare source host (`src_rare`) | **0.993** | 0.97 (180k) | 0.01 (18k) |
+| never-seen (account, src, dst) | 0.79 | 0.59 (22k) | 0 |
+| never-seen (account, dst) | 0.64 | 0.28 (10k) | 0.28 (10k) |
+| never-seen (account, src) | 0.55 | 0.11 (8k) | 0.11 (8k) |
+
+A one-line "rare source host" rule reaches AUC 0.993, the same range as the AUCs published for
+graph-learning detectors, yet is useless at any workable alert budget. C17693 also produced 1,047
+unlabelled lines from 248 accounts in the test window (labels are a subset of red-team activity).
+These confirm prior audits (Larroche, arXiv 2607.29390; "Never-Seen Edges Rival Knowledge-Enabled
+Detectors") and are **not** a new finding; they motivate evaluating on data with real chains.
+
 About 250k lines/s in pure Python (roughly 1 hour for the full file); `--end-day 30` stops after the last
 red-team day.
 
