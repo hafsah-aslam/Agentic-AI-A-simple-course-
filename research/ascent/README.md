@@ -74,6 +74,14 @@ unlabelled lines from 248 accounts in the test window (labels are a subset of re
 These confirm prior audits (Larroche, arXiv 2607.29390; "Never-Seen Edges Rival Knowledge-Enabled
 Detectors") and are **not** a new finding; they motivate evaluating on data with real chains.
 
+**Next run: Larroche's protocol** (ESORICS 2026, github.com/cl-anssi/LMDEval: remote LogOn only,
+destination user, train 41 h, event-level AUC and AP), directly comparable to his re-evaluation of
+Euler (AUC 0.9797, AP 0.02%) and ARGUS (AUC 0.9844, AP 0.09%):
+
+```bash
+python3 scripts/lanl_trivial_baselines.py --auth auth.txt.gz --redteam redteam.txt.gz --protocol lmdeval --out results/trivial_lmdeval.json
+```
+
 About 250k lines/s in pure Python (roughly 1 hour for the full file); `--end-day 30` stops after the last
 red-team day.
 

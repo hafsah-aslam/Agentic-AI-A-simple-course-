@@ -25,6 +25,14 @@ Also reported (analysis only, uses labels, NOT a detector): for each red-team so
 host, how much benign traffic it produced. If it is almost none, "flag that host"
 is a perfect detector, which is the benchmark problem.
 
+Protocols
+  --protocol all      every auth line is scored (our first run)
+  --protocol lmdeval  Larroche, "On Fair and Realistic Performance Evaluations for Graph-Based
+                      Lateral Movement Detectors" (ESORICS 2026; github.com/cl-anssi/LMDEval):
+                      remote LogOn lines only (src != dst), account = destination user, train on
+                      the first 41 hours, test on the rest, event-level AUC and AP. Directly
+                      comparable to that paper's Table 5 (Euler, ARGUS, Pikachu re-evaluated).
+
 Usage
   python3 scripts/lanl_trivial_baselines.py --auth auth.txt.gz --redteam redteam.txt.gz \
       --out results/trivial_baselines.json
@@ -62,6 +70,16 @@ def roc_from_hist(neg, pos):
     return auc / (n_neg * n_pos), pts
 
 
+def average_precision(pts, n_pos):
+    """AP = sum over thresholds of precision * (increase in recall); tied scores form one step."""
+    ap, prev_tp = 0.0, 0
+    for _, fp, tp in pts:
+        if tp > prev_tp:
+            ap += (tp - prev_tp) / n_pos * tp / (tp + fp)
+            prev_tp = tp
+    return ap
+
+
 def recall_at(pts, n_neg, n_pos, target):
     best = (0.0, 0, None)
     for v, fp, tp in pts:
@@ -78,6 +96,7 @@ def main():
                     help="default: start of the day of the first red-team event")
     ap.add_argument("--end-day", type=float, default=None)
     ap.add_argument("--max-lines", type=int, default=None)
+    ap.add_argument("--protocol", choices=["all", "lmdeval"], default="all")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
 
@@ -85,7 +104,11 @@ def main():
     red = {(t, u, s, d) for t, u, s, d in rt}
     red_src = {s for _, _, s, _ in rt}
     t_first = min(t for t, *_ in rt)
-    train_end = (a.train_end_day * DAY) if a.train_end_day is not None else (t_first // DAY) * DAY
+    lmd = a.protocol == "lmdeval"
+    if a.train_end_day is not None:
+        train_end = a.train_end_day * DAY
+    else:
+        train_end = 41 * 3600 if lmd else (t_first // DAY) * DAY
     if train_end > t_first:
         print(f"WARNING: training window ends after the first red-team event (t={t_first})")
     end = a.end_day * DAY if a.end_day is not None else float("inf")
@@ -109,14 +132,16 @@ def main():
                 break
             if n % 50_000_000 == 0:
                 print(f"  {n/1e6:.0f}M lines, t={t_last}, {time.time()-t0:.0f}s", flush=True)
-            p = line.split(",", 5)
-            if len(p) < 6:
+            p = line.split(",", 8)
+            if len(p) < 9:
+                continue
+            if lmd and (p[7] != "LogOn" or p[3] == p[4]):
                 continue
             t = int(p[0])
             if t >= end:
                 break
             t_last = t
-            u, s, d = p[1], p[3], p[4]
+            u, s, d = (p[2] if lmd else p[1]), p[3], p[4]
             ku, kd, kt = hash((u, s)), hash((u, d)), hash((u, s, d))
             day = t // DAY
             if day != today:
@@ -158,7 +183,8 @@ def main():
         neg, pos = hist[k]
         n_neg, n_pos = sum(neg.values()), sum(pos.values())
         auc, pts = roc_from_hist(neg, pos)
-        row = {"auc": auc, "n_benign": n_neg, "n_red": n_pos}
+        row = {"auc": auc, "ap": average_precision(pts, n_pos) if n_pos else float("nan"),
+               "n_benign": n_neg, "n_red": n_pos}
         for target in FPRS:
             rec, fp, v = recall_at(pts, n_neg, n_pos, target)
             row[f"recall@fpr{target:g}"] = rec
@@ -170,7 +196,7 @@ def main():
                         "benign_lines_in_test": src_benign[s],
                         "benign_distinct_users_in_test": len(src_benign_users[s])}
                     for s in sorted(red_src)}
-    summary = {"lines_read": n, "lines_scored": n_scored, "days_scored": days_scored,
+    summary = {"protocol": a.protocol, "lines_read": n, "lines_scored": n_scored, "days_scored": days_scored,
                "train_end_t": train_end, "end_t": t_last, "partial": a.max_lines is not None,
                "red_events": len(red), "red_events_matched": len(red_found),
                "red_lines_matched": sum(hist["new_triple"][1].values()),
@@ -179,20 +205,21 @@ def main():
     lines = ["# Trivial baselines on LANL 2015", "",
              f"Scored {n_scored:,} auth lines over {days_scored:.1f} days; "
              f"{len(red_found)}/{len(red)} red-team events matched in auth.txt.", "",
-             "| Detector | AUC | " + " | ".join(f"recall @FPR {x:g} (alerts/day)" for x in FPRS) + " |",
-             "|---|---|" + "---|" * len(FPRS)]
+             f"Protocol: {a.protocol}.", "",
+             "| Detector | AUC | AP | " + " | ".join(f"recall @FPR {x:g} (alerts/day)" for x in FPRS) + " |",
+             "|---|---|---|" + "---|" * len(FPRS)]
     for k, r in results.items():
         cells = [f"{r[f'recall@fpr{x:g}']:.3f} ({r[f'alerts_per_day@fpr{x:g}']:.0f})" for x in FPRS]
-        lines.append(f"| {k} | {r['auc']:.4f} | " + " | ".join(cells) + " |")
+        lines.append(f"| {k} | {r['auc']:.4f} | {100 * r['ap']:.3f}% | " + " | ".join(cells) + " |")
     lines += ["", "## Red-team source hosts (analysis, uses labels)", "",
               "| Source host | red events | benign lines in test | benign distinct accounts |", "|---|---|---|---|"]
     for s, r in src_analysis.items():
         lines.append(f"| {s} | {r['red_events']} | {r['benign_lines_in_test']} | {r['benign_distinct_users_in_test']} |")
-    lines += ["", "## Published numbers to compare against",
-              "Fill these in FROM THE PAPERS (same split and same unit: event-level vs edge-level). "
-              "Do not use remembered numbers.", "",
-              "| Method | AUC on LANL | Unit / split | Source |", "|---|---|---|---|",
-              "| Euler | | | |", "| ARGUS | | | |", "| Jbeil | | | |", "| CyberGFM | | | |", ""]
+    lines += ["", "## Published re-evaluation under the lmdeval protocol",
+              "Larroche, ESORICS 2026, Table 5 (event-level, mean of 10 runs). Comparable only to a "
+              "`--protocol lmdeval` run.", "",
+              "| Method | AUC | AP |", "|---|---|---|",
+              "| Pikachu | 0.7828 | 0.00% |", "| Euler | 0.9797 | 0.02% |", "| ARGUS | 0.9844 | 0.09% |", ""]
     md = "\n".join(lines)
     print(md)
     if a.out:
