@@ -51,6 +51,14 @@ def test_lanl_roundtrip_and_gate1():
         out = subprocess.run([sys.executable, str(ROOT / "scripts/gate1_lanl.py"), "--auth", str(auth),
                               "--redteam", str(rt)], capture_output=True, text=True, check=True).stdout
         assert '"frac_exposed_on_src": 1.0' in out, out
+        res = pathlib.Path(d, "triv.json")
+        subprocess.run([sys.executable, str(ROOT / "scripts/lanl_trivial_baselines.py"), "--auth", str(auth),
+                        "--redteam", str(rt), "--train-end-day", "1", "--out", str(res)],
+                       capture_output=True, text=True, check=True)
+        import json
+        r = json.loads(res.read_text())
+        assert r["red_events_matched"] == r["red_events"] > 0, r
+        assert 0.0 <= r["detectors"]["new_triple"]["auc"] <= 1.0, r
 
 
 if __name__ == "__main__":

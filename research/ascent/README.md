@@ -19,6 +19,7 @@ Research prototype for the ASCENT design (detect credential-based lateral moveme
 | `ascent/lanl.py` | Streaming reader for LANL 2015 `auth.txt.gz` / `redteam.txt.gz`. |
 | `scripts/run_sim_experiment.py` | Full simulated experiment → `results/`. |
 | `scripts/gate1_lanl.py` | **Gate 1** on real LANL data: red-team events per day and harvest-chain structure. |
+| `scripts/lanl_trivial_baselines.py` | Trivial unsupervised detectors (first-seen pairs, source fan-out, source rarity) on LANL, with AUC and recall at fixed FPR. Tests whether the LANL red-team labels are trivially separable. |
 | `tests/test_smoke.py` | Smoke tests (attack chain gains privilege; LANL round-trip + Gate 1 script). |
 
 ## Run
@@ -35,6 +36,31 @@ Real data, once downloaded from https://csr.lanl.gov/data/cyber1/ (form asks for
 ```bash
 python3 scripts/gate1_lanl.py --auth auth.txt.gz --redteam redteam.txt.gz --out results/gate1.json
 ```
+
+## Real-data result: Gate 1 on LANL 2015 FAILED (2026-12-05)
+
+Full run, 1,051,430,459 auth lines, 749 red-team events:
+
+| Measure | Value |
+|---|---|
+| Distinct red-team source hosts | 4 (C17693: 701 events = 94%; C22409: 26; C19932: 19; C18025: 3) |
+| Accounts / destinations | 98 / 301 |
+| Attacked hosts later used as a source | **0** |
+| Credential exposed on the source beforehand | 2.7% (20 events, 18 of them U737 on C19932) |
+| Harvest-chain links | **0%** (gate needs ≥ 50%) |
+
+The labelled LANL red-team activity is a **star** (one foothold, many already-held credentials), not a
+multi-hop credential-harvesting chain. LANL therefore cannot evaluate ASCENT's chain hypothesis; that needs
+an AD lab with ground truth. Candidate finding to check (prior art + `lanl_trivial_baselines.py`): the
+standard lateral-movement benchmark contains no multi-hop lateral movement, and trivial source-host
+rules may match published detectors.
+
+```bash
+python3 scripts/lanl_trivial_baselines.py --auth auth.txt.gz --redteam redteam.txt.gz --out results/trivial_baselines.json
+```
+
+About 250k lines/s in pure Python (roughly 1 hour for the full file); `--end-day 30` stops after the last
+red-team day.
 
 ## New component: the Session-Seeking Test (SST)
 
